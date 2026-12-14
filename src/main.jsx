@@ -604,6 +604,8 @@ export default function App() {
   const [activeProcessIdx, setActiveProcessIdx] = useState(0); // First step '01' has green layered card by default
   const [selectedProject, setSelectedProject] = useState(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [mascotOpen, setMascotOpen] = useState(false);
+  const [mascotCue, setMascotCue] = useState(0);
   const additionalProjectsRef = useRef(null);
 
   useEffect(() => {
@@ -624,6 +626,19 @@ export default function App() {
     });
 
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const cues = [0, 1, 2, 3];
+    let index = 0;
+    const interval = window.setInterval(() => {
+      index = (index + 1) % cues.length;
+      setMascotCue(cues[index]);
+    }, 9000);
+
+    return () => window.clearInterval(interval);
   }, []);
 
   useEffect(() => {
@@ -692,6 +707,12 @@ export default function App() {
         }
 
         /* Spiral notepad binding notches for featured service card */
+        @keyframes mascot-pop {
+          0% { opacity: 0; transform: translateY(18px) scale(.82) rotate(-3deg); }
+          65% { opacity: 1; transform: translateY(-4px) scale(1.04) rotate(1deg); }
+          100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+        }
+
         .notepad-rings {
           background-image: radial-gradient(circle at 50% 50%, #FAFAFA 3.5px, transparent 4px);
           background-size: 22px 14px;
@@ -708,9 +729,13 @@ export default function App() {
           <a
             href="#top"
             aria-label="Kelvin Ibeh, home"
-            className="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-[#111111] flex items-center"
+            className="flex items-center"
           >
-            Kelvin<span className="text-[#22C55E]">.</span>
+            <img
+              src="/assets/kelvin-logo-new.png"
+              alt="Kelvin Ibeh"
+              className="h-10 sm:h-12 md:h-14 w-auto object-contain"
+            />
           </a>
 
           {/* Centered Minimalist Navigation Links */}
@@ -842,7 +867,16 @@ export default function App() {
 
           <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
             {/* Hero Centered Copy */}
-            <div className="text-center max-w-2xl mx-auto reveal-block">
+            <div className="relative text-center max-w-2xl mx-auto reveal-block">
+              {mascotCue === 0 && (
+                <div className="pointer-events-none absolute -right-24 sm:-right-44 top-0 hidden md:flex items-end gap-1 animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
+                  <div className="mb-14 rounded-xl border border-black/[0.07] bg-white px-3 py-2 text-xs font-semibold text-[#111111] shadow-[0_10px_30px_rgba(0,0,0,.10)]">
+                    Hi! Let&apos;s explore.<br />Tap a project below.
+                    <span className="absolute -bottom-1.5 right-6 h-3 w-3 rotate-45 border-b border-r border-black/[0.07] bg-white" />
+                  </div>
+                  <img src="/assets/kelvin-mascot.gif" alt="" aria-hidden="true" className="h-28 w-28 object-contain" />
+                </div>
+              )}
               <p className="font-script text-2xl sm:text-[26px] text-[#16A34A] mb-2 tracking-wide">
                 Hi, I&apos;m Kelvin.
               </p>
@@ -866,8 +900,16 @@ export default function App() {
             {/* Upper Fanned Floating Cards Row (FitAccess, IMARA, CHIGO) */}
             <div
               id="work"
-              className="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 items-center max-w-4xl mx-auto reveal-block"
+              className="relative mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 items-center max-w-4xl mx-auto reveal-block"
             >
+              {mascotCue === 1 && (
+                <div className="pointer-events-none absolute -left-24 -bottom-8 z-20 hidden lg:flex items-end animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
+                  <img src="/assets/kelvin-mascot.gif" alt="" aria-hidden="true" className="h-24 w-24 object-contain" />
+                  <div className="mb-12 -ml-2 rounded-xl border border-black/[0.07] bg-white px-3 py-2 text-xs font-semibold text-[#111111] shadow-[0_10px_30px_rgba(0,0,0,.10)]">
+                    These projects are live.
+                  </div>
+                </div>
+              )}
               {/* Left Angled Card: FitAccess (-6deg) */}
               <div
                 onClick={() => setSelectedProject(PROJECTS[0])}
@@ -1215,8 +1257,16 @@ export default function App() {
         {/* =========================================================
             5. HOW I WORK (4-COLUMN STEP-BY-STEP PROCESS ROW)
         ========================================================= */}
-        <section className="relative py-24 sm:py-28 bg-white border-t border-black/[0.04]">
-          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <section id="how-i-work" className="relative py-24 sm:py-28 bg-white border-t border-black/[0.04]">
+          <div className="relative max-w-5xl mx-auto px-5 sm:px-8">
+            {mascotCue === 2 && (
+              <div className="pointer-events-none absolute -left-20 top-8 hidden lg:flex items-end animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
+                <img src="/assets/kelvin-mascot.gif" alt="" aria-hidden="true" className="h-24 w-24 object-contain" />
+                <div className="mb-14 -ml-2 rounded-xl border border-black/[0.07] bg-white px-3 py-2 text-xs font-semibold text-[#111111] shadow-[0_10px_30px_rgba(0,0,0,.10)]">
+                  Understand first.<br />Then build right.
+                </div>
+              </div>
+            )}
             <div className="text-center max-w-xl mx-auto reveal-block">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#6B7280] mb-2">
                 04 — How I work
@@ -1396,7 +1446,7 @@ export default function App() {
         {/* =========================================================
             7. FINAL CONTACT CTA SECTION
         ========================================================= */}
-        <section className="relative py-24 sm:py-32 bg-white border-t border-black/[0.04] overflow-hidden">
+        <section id="contact" className="relative py-24 sm:py-32 bg-white border-t border-black/[0.04] overflow-hidden">
           {/* Subtle bottom organic ribbon stroke */}
           <svg
             className="absolute bottom-0 left-0 w-full h-36 pointer-events-none"
@@ -1414,6 +1464,14 @@ export default function App() {
           </svg>
 
           <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center reveal-block">
+            {mascotCue === 3 && (
+              <div className="pointer-events-none absolute -right-28 top-2 hidden lg:flex items-end animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
+                <div className="mb-14 rounded-xl border border-black/[0.07] bg-white px-3 py-2 text-xs font-semibold text-[#111111] shadow-[0_10px_30px_rgba(0,0,0,.10)]">
+                  Ready when you are!
+                </div>
+                <img src="/assets/kelvin-mascot.gif" alt="" aria-hidden="true" className="h-24 w-24 -ml-1 object-contain" />
+              </div>
+            )}
             <p className="font-script text-2xl sm:text-[28px] text-[#16A34A] mb-2">
               Thinking about a project?
             </p>
@@ -1489,9 +1547,14 @@ export default function App() {
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#6B7280]">
             <a
               href="#top"
-              className="font-display font-extrabold text-sm text-[#111111]"
+              aria-label="Kelvin Ibeh, home"
+              className="flex items-center"
             >
-              Kelvin Ibeh<span className="text-[#22C55E]">.</span>
+              <img
+                src="/assets/kelvin-logo-new.png"
+                alt="Kelvin Ibeh"
+                className="h-8 sm:h-10 w-auto object-contain"
+              />
             </a>
             <p>© {new Date().getFullYear()} Kelvin Ibeh. All rights reserved.</p>
             <a
@@ -1503,6 +1566,71 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Persistent mascot navigation guide */}
+      <div className="fixed z-[45] bottom-5 right-5 flex items-end gap-3">
+        {mascotOpen && (
+          <div className="w-[250px] sm:w-[280px] rounded-2xl border border-black/[0.08] bg-white p-4 shadow-[0_18px_50px_rgba(0,0,0,0.16)]">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#16A34A]">
+                  Kelvin&apos;s guide
+                </p>
+                <p className="mt-1 text-sm font-bold text-[#111111]">
+                  Where would you like to go?
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMascotOpen(false)}
+                aria-label="Close navigation guide"
+                className="p-1.5 rounded-full bg-gray-100 text-[#111111] hover:bg-gray-200 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {[
+                ['Work', '#work'],
+                ['Ventures', '#ventures'],
+                ['How I work', '#how-i-work'],
+                ['Contact', '#contact'],
+              ].map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  onClick={() => setMascotOpen(false)}
+                  className="rounded-lg border border-black/[0.07] px-3 py-2 text-xs font-semibold text-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+            <a
+              href={contactHref(
+                "Project direction request",
+                "Hi Kelvin,\n\nI'd like help exploring a project idea.\n\n"
+              )}
+              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#16A34A] px-3 py-2.5 text-xs font-bold text-white hover:bg-[#13843C] transition-colors"
+            >
+              Start a conversation <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={() => setMascotOpen((open) => !open)}
+          aria-expanded={mascotOpen}
+          aria-label={mascotOpen ? 'Close Kelvin guide' : 'Open Kelvin guide'}
+          className="h-24 w-24 sm:h-28 sm:w-28 overflow-hidden cursor-pointer rounded-full border-4 border-white bg-[#8DBF3F] shadow-[0_12px_35px_rgba(0,0,0,0.18)] transition-transform hover:-translate-y-1"
+        >
+          <img
+            src="/assets/kelvin-mascot.gif"
+            alt="Kelvin mascot"
+            className="h-full w-full object-cover object-top"
+          />
+        </button>
+      </div>
 
       {/* =========================================================
           INTERACTIVE PROJECT QUICK-VIEW MODAL
