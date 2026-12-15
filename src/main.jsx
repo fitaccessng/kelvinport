@@ -629,16 +629,44 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sectionCues = [
+      ['work', 1],
+      ['ventures', 2],
+      ['how-i-work', 2],
+      ['experience', 2],
+      ['contact', 3],
+    ];
 
-    const cues = [0, 1, 2, 3];
-    let index = 0;
-    const interval = window.setInterval(() => {
-      index = (index + 1) % cues.length;
-      setMascotCue(cues[index]);
-    }, 9000);
+    const updateMascotSection = () => {
+      let activeCue = 0;
+      let greatestVisibleHeight = 0;
 
-    return () => window.clearInterval(interval);
+      sectionCues.forEach(([id, cue]) => {
+        const section = document.getElementById(id);
+        if (!section) return;
+        const rect = section.getBoundingClientRect();
+        const visibleHeight = Math.max(
+          0,
+          Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0)
+        );
+
+        if (visibleHeight > greatestVisibleHeight) {
+          greatestVisibleHeight = visibleHeight;
+          activeCue = cue;
+        }
+      });
+
+      setMascotCue(activeCue);
+    };
+
+    updateMascotSection();
+    window.addEventListener('scroll', updateMascotSection, { passive: true });
+    window.addEventListener('resize', updateMascotSection);
+
+    return () => {
+      window.removeEventListener('scroll', updateMascotSection);
+      window.removeEventListener('resize', updateMascotSection);
+    };
   }, []);
 
   useEffect(() => {
@@ -869,6 +897,11 @@ export default function App() {
             {/* Hero Centered Copy */}
             <div className="relative text-center max-w-2xl mx-auto reveal-block">
               {mascotCue === 0 && (
+                <div className="flex justify-center mb-3 md:hidden animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
+                  <img src="/assets/kelvin-mascot.gif" alt="" aria-hidden="true" className="h-20 w-20 object-contain" />
+                </div>
+              )}
+              {mascotCue === 0 && (
                 <div className="pointer-events-none absolute -right-24 sm:-right-44 top-0 hidden md:flex items-end gap-1 animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
                   <div className="mb-14 rounded-xl border border-black/[0.07] bg-white px-3 py-2 text-xs font-semibold text-[#111111] shadow-[0_10px_30px_rgba(0,0,0,.10)]">
                     Hi! Let&apos;s explore.<br />Tap a project below.
@@ -996,6 +1029,11 @@ export default function App() {
 
             {/* Nestled Center Selected Work Transition (Exact Reference Placement) */}
             <div className="mt-14 sm:mt-16 text-center max-w-xl mx-auto reveal-block">
+              {mascotCue === 1 && (
+                <div className="flex justify-center mb-3 md:hidden animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
+                  <img src="/assets/kelvin-mascot.gif" alt="" aria-hidden="true" className="h-20 w-20 object-contain" />
+                </div>
+              )}
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#16A34A] mb-2">
                 01 — Selected work
               </p>
@@ -1112,6 +1150,11 @@ export default function App() {
           </svg>
 
           <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center reveal-block">
+            {mascotCue === 2 && (
+              <div className="flex justify-center mb-3 md:hidden animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
+                <img src="/assets/kelvin-mascot.gif" alt="" aria-hidden="true" className="h-20 w-20 object-contain" />
+              </div>
+            )}
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#6B7280] mb-4">
               02 — Philosophy
             </p>
@@ -1268,6 +1311,11 @@ export default function App() {
               </div>
             )}
             <div className="text-center max-w-xl mx-auto reveal-block">
+              {mascotCue === 2 && (
+                <div className="flex justify-center mb-3 md:hidden animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
+                  <img src="/assets/kelvin-mascot.gif" alt="" aria-hidden="true" className="h-20 w-20 object-contain" />
+                </div>
+              )}
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#6B7280] mb-2">
                 04 — How I work
               </p>
@@ -1344,7 +1392,7 @@ export default function App() {
         {/* =========================================================
             6. EXPERIENCE & IMPACT (EDITORIAL CARDS & VENTURE STRIP)
         ========================================================= */}
-        <section className="relative py-24 sm:py-32 overflow-hidden">
+        <section id="experience" className="relative py-24 sm:py-32 overflow-hidden">
           <div
             className="absolute inset-0 graph-grid-bg graph-grid-fade pointer-events-none"
             aria-hidden="true"
@@ -1365,6 +1413,11 @@ export default function App() {
 
           <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
             <div className="text-center max-w-2xl mx-auto reveal-block">
+              {mascotCue === 2 && (
+                <div className="flex justify-center mb-3 md:hidden animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
+                  <img src="/assets/kelvin-mascot.gif" alt="" aria-hidden="true" className="h-20 w-20 object-contain" />
+                </div>
+              )}
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#16A34A] mb-2">
                 05 — Experience &amp; impact
               </p>
@@ -1464,6 +1517,11 @@ export default function App() {
           </svg>
 
           <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center reveal-block">
+            {mascotCue === 3 && (
+              <div className="flex justify-center mb-3 md:hidden animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
+                <img src="/assets/kelvin-mascot.gif" alt="" aria-hidden="true" className="h-20 w-20 object-contain" />
+              </div>
+            )}
             {mascotCue === 3 && (
               <div className="pointer-events-none absolute -right-28 top-2 hidden lg:flex items-end animate-[mascot-pop_.7s_cubic-bezier(.2,.9,.2,1)_both]">
                 <div className="mb-14 rounded-xl border border-black/[0.07] bg-white px-3 py-2 text-xs font-semibold text-[#111111] shadow-[0_10px_30px_rgba(0,0,0,.10)]">
